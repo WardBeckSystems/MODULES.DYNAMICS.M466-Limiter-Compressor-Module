@@ -6,8 +6,11 @@ body { margin:0; padding:28px 16px 60px; color:var(--ink); font:15px/1.55 "Couri
 .sheet { position:relative; max-width:8.5in; margin:0 auto; background:var(--paper);
   padding:clamp(24px,6vw,64px) clamp(18px,7vw,72px) 56px clamp(30px,9vw,92px);
   box-shadow:0 1px 0 #d8d4c6, 0 18px 40px rgba(0,0,0,.5) }
-.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:10%; bottom:10%; width:16px;
-  background:radial-gradient(circle, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px) 0 0/16px 33.3% repeat-y }
+.sheet { min-height:11in }
+/* letter 3-hole punch: holes 4.25in apart (1.25, 5.5, 9.75in down), again on every 11in page of a long sheet */
+.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:0; bottom:0; width:16px;
+  background:radial-gradient(circle at 8px 1.25in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 5.5in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 9.75in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px);
+  background-size:16px 11in; background-repeat:repeat-y }
 .top { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:18px; color:var(--faint) }
 a { color:var(--link); text-underline-offset:3px; text-decoration-thickness:1px } a:hover { background:var(--hl) }
 h1 { font-size:20px; margin:0 0 14px; text-transform:uppercase; letter-spacing:.04em; text-decoration:underline; text-underline-offset:5px }
