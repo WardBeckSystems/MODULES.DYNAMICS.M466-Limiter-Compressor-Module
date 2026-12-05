@@ -32,6 +32,11 @@ pub struct Settings {
     pub lim_thld_db: f32,
     /// RLS (limiter): 0.1 … 5 s
     pub lim_rls_s: f32,
+    /// Deep settings (not on the panel; the XTM's, user 2026-12-04: "the deep deep settings of the … compressor"):
+    /// the compressor's attack, 0.1 … 100 ms (the panel's fixed 10 ms by default)
+    pub comp_att_ms: f32,
+    /// the compressor's knee, 0 … 20 dB wide round its threshold (0: the panel's hard knee)
+    pub knee_db: f32,
     /// DS-NG: de-esser centre, 1 … 8 kHz
     pub ds_hz: f32,
 }
@@ -50,6 +55,8 @@ impl Default for Settings {
             comp_rls_s: 0.5,
             lim_thld_db: 12.0,
             lim_rls_s: 0.5,
+            comp_att_ms: 10.0,
+            knee_db: 0.0,
             ds_hz: 4000.0,
         }
     }
@@ -140,7 +147,8 @@ impl M466 {
         }
         let sens = 10f32.powf(s.sens_db / 20.0);
         let coef = |sec: f32| 1.0 - (-1.0 / (sec.max(1e-6) * self.rate)).exp();
-        let comp_att = coef(0.010);
+        let comp_att = coef(s.comp_att_ms.clamp(0.1, 100.0) / 1000.0);
+        let knee = s.knee_db.clamp(0.0, 20.0);
         let comp_rls = coef(if s.de_ess { s.comp_rls_s * 0.5 } else { s.comp_rls_s });
         let lim_att = coef(0.000_05);
         let lim_rls = coef(s.lim_rls_s);
@@ -160,9 +168,21 @@ impl M466 {
             }
             let in_db = if det > 1e-5 { 20.0 * det.log10() + 20.0 } else { -40.0 };
 
-            let tc = if s.comp && in_db > s.comp_thld_db { (in_db - s.comp_thld_db) * (1.0 - 1.0 / slope) } else { 0.0 };
+            // the gain the compressor wants off: none below the knee, the slope's above it, a curve between
+            let over = in_db - s.comp_thld_db;
+            let tc = if !s.comp || over <= -knee / 2.0 {
+                0.0
+            } else if over >= knee / 2.0 {
+                over * (1.0 - 1.0 / slope)
+            } else {
+                (over + knee / 2.0).powi(2) / (2.0 * knee) * (1.0 - 1.0 / slope)
+            };
             self.comp_env += if tc > self.comp_env { comp_att } else { comp_rls } * (tc - self.comp_env);
-            let tl = if s.lim && in_db > s.lim_thld_db { (in_db - s.lim_thld_db) * (1.0 - 1.0 / 50.0) } else { 0.0 };
+            // in series: the limiter hears what the compressor leaves (its gain reduction taken off), so the two
+            // never add up to more than the louder of them asks; summed on the input as before, a hot input was
+            // reduced twice and came out quieter the louder it went (found 2026-12-04, the XTM's deep settings)
+            let after_comp = in_db - self.comp_env;
+            let tl = if s.lim && after_comp > s.lim_thld_db { (after_comp - s.lim_thld_db) * (1.0 - 1.0 / 50.0) } else { 0.0 };
             self.lim_env += if tl > self.lim_env { lim_att } else { lim_rls } * (tl - self.lim_env);
 
             max_c = max_c.max(self.comp_env);
@@ -257,5 +277,27 @@ mod tests {
         let orig = l.clone();
         m.process(&mut [&mut l[..]]);
         assert_eq!(l, orig);
+    }
+
+    #[test]
+    fn louder_in_is_never_quieter_out() {
+        // COMP and LIM both in, the limiter's threshold above the compressor's: every step up in is a step up (or
+        // level) out, never down
+        let mut s = Settings::default();
+        s.sens_db = 8.0;
+        s.comp_thld_db = -17.0;
+        s.slope = 4.8;
+        s.lim_thld_db = 9.5;
+        let mut last = f32::NEG_INFINITY;
+        for db_in in [-48.0, -36.0, -24.0, -18.0, -12.0, -6.0, 0.0] {
+            let mut m = M466::new(48000.0);
+            m.set(s);
+            let mut l = sine(db_in, 1000.0, 48000);
+            let mut r = l.clone();
+            m.process(&mut [&mut l[..], &mut r[..]]);
+            let out = 20.0 * peak(&l[40000..]).log10();
+            assert!(out >= last - 0.2, "{db_in} dBFS in: {out:.1} out, below the {last:.1} of the step before");
+            last = out;
+        }
     }
 }

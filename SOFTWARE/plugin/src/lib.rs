@@ -124,6 +124,8 @@ mod plugin {
                 lim_thld_db: self.lim_thld.value(),
                 lim_rls_s: self.lim_rls.value(),
                 ds_hz: self.ds_freq.value(),
+                // the deep settings are the XTM's: the plugin keeps the panel's
+                ..Settings::default()
             }
         }
 
@@ -143,6 +145,7 @@ mod plugin {
                 lim_thld_db: v("lthld"),
                 lim_rls_s: v("lrls"),
                 ds_hz: v("dsng"),
+                ..Settings::default()
             }
         }
     }
