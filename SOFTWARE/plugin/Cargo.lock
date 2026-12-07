@@ -2707,7 +2707,7 @@ dependencies = [
 
 [[package]]
 name = "wbs-m466"
-version = "2.4.0"
+version = "2.5.0"
 dependencies = [
  "nih_plug",
  "wbs-panel",
@@ -2715,7 +2715,7 @@ dependencies = [
 
 [[package]]
 name = "wbs-panel"
-version = "2.4.0"
+version = "2.5.0"
 dependencies = [
  "nih_plug",
  "nih_plug_egui",
@@ -3136,7 +3136,7 @@ checksum = "b9cc00251562a284751c9973bace760d86c0276c471b4be569fe6b068ee97a56"
 
 [[package]]
 name = "xtask"
-version = "2.4.0"
+version = "2.5.0"
 dependencies = [
  "nih_plug_xtask",
 ]
