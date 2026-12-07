@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+// Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 //! The M466 front panel. Positions are the module on the rack drawing (Ward-Beck-Plugin-Core/art,
 //! "module-m456" there), x along the module (0 = thumb screw, 702 = WBS badge), y across it.
 
