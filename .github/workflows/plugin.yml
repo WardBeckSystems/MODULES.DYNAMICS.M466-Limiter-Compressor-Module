@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub, contributor and maintainer (1@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
 # The module's plugin (SOFTWARE/plugin) as VST3 + CLAP for Windows, macOS and Linux, published as a release:
 # push a tag plugin-v<version>, or run it by hand (a "plugin-nightly" pre-release).
 name: plugin

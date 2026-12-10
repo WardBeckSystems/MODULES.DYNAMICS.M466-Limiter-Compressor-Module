@@ -45,4 +45,4 @@ the shims in Plugin Core's `build-shims/linux`.
 follow the M466 front panel photo (R002 - M466.jpg). The panel layout follows a concept rendering
 (`Ward-Beck-Plugin-Core/art/concept-rack-gemini.svg`, drawn there as "M456"), *inferred*, not a factory drawing.
 
-Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+Copyright (c) 2016 Tony Kuzub, contributor and maintainer (1@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).

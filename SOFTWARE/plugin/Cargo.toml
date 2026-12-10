@@ -1,4 +1,4 @@
-# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
+# Copyright (c) 2016 Tony Kuzub, contributor and maintainer (1@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
 # M466 Compressor - Limiter (1976|9) as a plugin. One crate, two uses:
 #   - the full VST3 / CLAP plugin with its front panel (default feature "vst"):
 #       cargo xtask bundle wbs-m466 --release
@@ -8,7 +8,7 @@
 name = "wbs-m466"
 version = "26.12.7"
 edition = "2021"
-license = "LicenseRef-Ward-Beck"
+license = "Apache-2.0"
 description = "Ward-Beck M466 Compressor - Limiter: compressor, 50:1 limiter and de-esser"
 publish = false
 
