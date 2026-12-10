@@ -127,4 +127,4 @@ each this DSP with one circuit switched in.
 - **The host does not list the plugin.** Check the file is in the VST3 / CLAP folder above (the `.vst3` is a folder bundle; copy all of it) and rescan.
 - **Standalone shows the panel but passes no audio (Linux).** JACK is not running, so it fell back to no audio. Start JACK, or run `--backend alsa --input-device <name> --output-device <name>`.
 
-Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Licensed under the Apache License 2.0; maintainer: 1@like.audio
+Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Licensed under the Apache License 2.0; maintainer: i@like.audio
