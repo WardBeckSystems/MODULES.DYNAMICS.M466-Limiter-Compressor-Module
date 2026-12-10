@@ -1,5 +1,7 @@
 # M466 Compressor - Limiter: plugin
 
+Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow.
+
 The Ward-Beck M466 Compressor - Limiter (1976|9) as a **VST3 / CLAP plugin** with its front panel, and
 as the DSP the **Ward-Beck Audio Tap** runs as an insert.
 
