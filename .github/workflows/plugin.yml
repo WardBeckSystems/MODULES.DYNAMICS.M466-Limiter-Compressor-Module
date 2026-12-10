@@ -16,3 +16,4 @@ jobs:
     uses: WardBeckSystems/Ward-Beck-Plugin-Core/.github/workflows/plugin-release.yml@main
     with:
       crate: wbs-m466
+    secrets: inherit   # the Apple signing secrets, when this repo has them (macOS notarisation)
