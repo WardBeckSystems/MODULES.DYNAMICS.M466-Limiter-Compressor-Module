@@ -110,14 +110,18 @@ mod plugin {
     }
 
     impl M466Params {
-        pub fn settings(&self) -> Settings {
+        pub fn settings(&self) -> Settings { self.settings_block(1) }
+
+        /// The panel's settings for a block of `n` samples: SENS's smoother steps the whole block (one step a block
+        /// took its 20 ms glide some 10 s at 512-sample blocks)
+        pub fn settings_block(&self, n: usize) -> Settings {
             Settings {
                 insert: self.insert.value(),
                 comp: self.comp.value(),
                 lim: self.lim.value(),
                 de_ess: self.de_ess.value(),
                 meter_vu: self.meter_vu.value(),
-                sens_db: self.sens.smoothed.next(),
+                sens_db: self.sens.smoothed.next_step(n.max(1) as u32),
                 comp_thld_db: self.comp_thld.value(),
                 slope: SLOPES[self.slope.value().clamp(0, 4) as usize],
                 comp_rls_s: self.comp_rls.value(),
@@ -195,7 +199,7 @@ mod plugin {
         }
 
         fn process(&mut self, buffer: &mut Buffer, _aux: &mut AuxiliaryBuffers, _context: &mut impl ProcessContext<Self>) -> ProcessStatus {
-            self.dsp.set(self.params.settings());
+            self.dsp.set(self.params.settings_block(buffer.samples()));
             self.dsp.process(buffer.as_slice());
             let m = self.dsp.meters;
             let t = &self.telemetry;

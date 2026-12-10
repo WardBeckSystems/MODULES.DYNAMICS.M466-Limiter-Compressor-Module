@@ -1,6 +1,6 @@
 # Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 # M466 Compressor - Limiter (1976|9) as a plugin. One crate, two uses:
-#   - the full VST3 / CLAP plugin with the M466 front panel (default feature "vst"):
+#   - the full VST3 / CLAP plugin with its front panel (default feature "vst"):
 #       cargo xtask bundle wbs-m466 --release
 #   - the DSP alone for the Ward-Beck Audio Tap's inserts:
 #       wbs-m466 = { ..., default-features = false }
