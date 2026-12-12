@@ -217,6 +217,7 @@ fn db(lin: f32) -> f32 {
 }
 
 #[cfg(test)]
+#[allow(clippy::field_reassign_with_default)] // each test changes a setting or two of the defaults
 mod tests {
     use super::*;
 
