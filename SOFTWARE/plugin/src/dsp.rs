@@ -6,6 +6,11 @@
 //! attack) in series on one gain element, and a de-esser that band-passes the detector (DS-NG 1 … 8 kHz)
 //! and halves the compressor release, as the WBS manual describes. Panel dB are dBFS + 20 (0 on the
 //! panel = −20 dBFS, the console's nominal level).
+//!
+//! KEY (external side chain, XTM.WBSps.ca#133, the DSP audit of 2026-12-13: "a music bed compressed by the
+//! presenter's voice; a compressor keyed from a clean feed"): `process_keyed` takes a KEY, and the detector listens
+//! to it (after SENS, through the de-esser band when D S is in) in place of the programme, as the M467's KEY. The gain
+//! element still works on the programme. No KEY (an empty slice): the programme itself, as `process`.
 
 /// Every control on the front panel.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -135,6 +140,15 @@ impl M466 {
 
     /// Process planar channels in place (all channels share one detector, as the module's stereo link).
     pub fn process(&mut self, chans: &mut [&mut [f32]]) {
+        self.process_keyed(chans, &[]);
+    }
+
+    /// Process planar channels in place with a KEY: the detector hears the KEY's channels (linked, the loudest),
+    /// the gain element works on `chans`. An empty `key` is the programme itself. A KEY shorter than the block is
+    /// silent past its end.
+    ///
+    /// Why: a ducker (a music bed down under a voice) and a compressor keyed from a clean feed (XTM#133).
+    pub fn process_keyed(&mut self, chans: &mut [&mut [f32]], key: &[&[f32]]) {
         let frames = chans.iter().map(|c| c.len()).min().unwrap_or(0);
         if frames == 0 {
             return;
@@ -157,8 +171,14 @@ impl M466 {
 
         for i in 0..frames {
             let mut det = 0.0f32;
-            for c in chans.iter() {
-                det = det.max((c[i] * sens).abs());
+            if key.is_empty() {
+                for c in chans.iter() {
+                    det = det.max((c[i] * sens).abs());
+                }
+            } else {
+                for k in key {
+                    det = det.max((k.get(i).copied().unwrap_or(0.0) * sens).abs());
+                }
             }
             if s.de_ess {
                 let bp = self.b[0] * det + self.b[1] * self.x[0] + self.b[2] * self.x[1] - self.a[0] * self.y[0] - self.a[1] * self.y[1];
@@ -300,5 +320,43 @@ mod tests {
             assert!(out >= last - 0.2, "{db_in} dBFS in: {out:.1} out, below the {last:.1} of the step before");
             last = out;
         }
+    }
+
+    #[test]
+    fn a_key_compresses_a_steady_tone_only_while_it_has_level() {
+        // XTM#133, known answer: a steady −30 dBFS tone (10 dB under COMP THLD −20 dBFS: untouched alone), keyed by
+        // a −10 dBFS tone (10 dB over, 2:1: 5 dB of reduction). Key on: the tone comes out 5 dB down. Key silent:
+        // back to unity after the release. No key: as `process`.
+        let mut s = Settings::default();
+        s.lim = false;
+        s.comp_thld_db = 0.0; // −20 dBFS
+        s.slope = 2.0;
+        s.comp_rls_s = 0.1;
+        let n = 48000;
+        let tone = sine(-30.0, 1000.0, n);
+        let hot = sine(-10.0, 700.0, n);
+        let quiet = vec![0.0f32; n];
+        let mut m = M466::new(48000.0);
+        m.set(s);
+        let mut l = tone.clone();
+        m.process_keyed(&mut [&mut l[..]], &[&hot[..]]);
+        let gr = 20.0 * (peak(&tone[40000..]) / peak(&l[40000..])).log10();
+        // within 1 dB, as compressor_follows_its_slope: the peak detector rides the sine's cycle (4.3 dB here)
+        assert!((gr - 5.0).abs() < 1.0, "keyed: about 5 dB down, got {gr:.2}");
+        assert!(m.meters.comp_led);
+        let mut l = tone.clone();
+        m.process_keyed(&mut [&mut l[..]], &[&quiet[..]]);
+        let gr = 20.0 * (peak(&tone[40000..]) / peak(&l[40000..])).log10();
+        assert!(gr.abs() < 0.05, "key silent: the tone back at unity, got {gr:.3}");
+        let mut l = tone.clone();
+        m.process_keyed(&mut [&mut l[..]], &[&quiet[..]]);
+        assert!(!m.meters.comp_led, "a whole block with a silent key: the COMP lamp out");
+        let (mut a, mut b) = (tone.clone(), tone.clone());
+        let (mut p, mut q) = (M466::new(48000.0), M466::new(48000.0));
+        p.set(s);
+        q.set(s);
+        p.process(&mut [&mut a[..]]);
+        q.process_keyed(&mut [&mut b[..]], &[]);
+        assert_eq!(a, b, "no key: the programme itself");
     }
 }
