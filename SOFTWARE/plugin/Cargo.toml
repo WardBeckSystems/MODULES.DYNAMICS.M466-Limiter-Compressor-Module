@@ -6,7 +6,7 @@
 #       wbs-m466 = { ..., default-features = false }
 [package]
 name = "wbs-m466"
-version = "26.12.7"
+version = "26.12.12"
 edition = "2021"
 license = "Apache-2.0"
 description = "Ward-Beck M466 Compressor - Limiter: compressor, 50:1 limiter and de-esser"
