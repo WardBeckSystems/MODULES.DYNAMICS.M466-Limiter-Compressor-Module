@@ -13,6 +13,6 @@ _WARD BECK M466 LIMITER 70'S?_
 
 Here is a rare Ward Beck Limiter, model M466 . This unit appears to be in reasonable condition, but is untested.
 
-![M466 - Limiter Compressor Module - 96972942 - 01.jpg](<M466 - Limiter Compressor Module - 96972942 - 01.jpg>)
-![M466 - Limiter Compressor Module - 96972942 - 02.jpg](<M466 - Limiter Compressor Module - 96972942 - 02.jpg>)
-![M466 - Limiter Compressor Module - 96972942 - 03.jpg](<M466 - Limiter Compressor Module - 96972942 - 03.jpg>)
+![M466 - Limiter Compressor Module - 96972942 - 01.jpg](<96972942 - 01.jpg>)
+![M466 - Limiter Compressor Module - 96972942 - 02.jpg](<96972942 - 02.jpg>)
+![M466 - Limiter Compressor Module - 96972942 - 03.jpg](<96972942 - 03.jpg>)

@@ -15,7 +15,7 @@ Worldwide Shipping!
 
 Original vintage pair award beck m466 compressor/ limiting amplifier modules, excellent shape. Enjoy!
 
-![M466 - Limiter Compressor Module - 39517677 - 01.jpg](<M466 - Limiter Compressor Module - 39517677 - 01.jpg>)
-![M466 - Limiter Compressor Module - 39517677 - 02.jpg](<M466 - Limiter Compressor Module - 39517677 - 02.jpg>)
-![M466 - Limiter Compressor Module - 39517677 - 03.jpg](<M466 - Limiter Compressor Module - 39517677 - 03.jpg>)
-![M466 - Limiter Compressor Module - 39517677 - 04.jpg](<M466 - Limiter Compressor Module - 39517677 - 04.jpg>)
+![M466 - Limiter Compressor Module - 39517677 - 01.jpg](<39517677 - 01.jpg>)
+![M466 - Limiter Compressor Module - 39517677 - 02.jpg](<39517677 - 02.jpg>)
+![M466 - Limiter Compressor Module - 39517677 - 03.jpg](<39517677 - 03.jpg>)
+![M466 - Limiter Compressor Module - 39517677 - 04.jpg](<39517677 - 04.jpg>)

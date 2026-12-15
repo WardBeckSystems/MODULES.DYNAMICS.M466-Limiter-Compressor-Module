@@ -21,6 +21,6 @@ M466
 
 we have 2 of these if you want to strap them together as a pair.
 
-![M466 - Limiter Compressor Module - 100385266 - 01.jpg](<M466 - Limiter Compressor Module - 100385266 - 01.jpg>)
-![M466 - Limiter Compressor Module - 100385266 - 02.jpg](<M466 - Limiter Compressor Module - 100385266 - 02.jpg>)
-![M466 - Limiter Compressor Module - 100385266 - 03.jpg](<M466 - Limiter Compressor Module - 100385266 - 03.jpg>)
+![M466 - Limiter Compressor Module - 100385266 - 01.jpg](<100385266 - 01.jpg>)
+![M466 - Limiter Compressor Module - 100385266 - 02.jpg](<100385266 - 02.jpg>)
+![M466 - Limiter Compressor Module - 100385266 - 03.jpg](<100385266 - 03.jpg>)

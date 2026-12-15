@@ -21,7 +21,7 @@ If the shipping estimate is more than actual shipping cost I'll reimburse the di
 International buyers please contact me for shipping estimate.
 I can wire this 230V for an extra $25 US upon request.
 
-![M462+M466 - Equalizer Module - 61736893 - 01.jpg](<M462+M466 - Equalizer Module - 61736893 - 01.jpg>)
-![M462+M466 - Equalizer Module - 61736893 - 02.jpg](<M462+M466 - Equalizer Module - 61736893 - 02.jpg>)
-![M462+M466 - Equalizer Module - 61736893 - 03.jpg](<M462+M466 - Equalizer Module - 61736893 - 03.jpg>)
-![M462+M466 - Equalizer Module - 61736893 - 04.jpg](<M462+M466 - Equalizer Module - 61736893 - 04.jpg>)
+![M462+M466 - Equalizer Module - 61736893 - 01.jpg](<61736893 - 01.jpg>)
+![M462+M466 - Equalizer Module - 61736893 - 02.jpg](<61736893 - 02.jpg>)
+![M462+M466 - Equalizer Module - 61736893 - 03.jpg](<61736893 - 03.jpg>)
+![M462+M466 - Equalizer Module - 61736893 - 04.jpg](<61736893 - 04.jpg>)

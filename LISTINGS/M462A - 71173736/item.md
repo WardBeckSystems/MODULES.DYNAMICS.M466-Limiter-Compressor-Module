@@ -32,8 +32,8 @@ There's a Ward Beck Preservation Society that's active on facebook, as well as a
 
 Everything Ships UPS with insurance, or local pickup in the Austin TX area. Will be well packed to insure safe arrival.
 
-![M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 01.jpg](<M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 01.jpg>)
-![M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 02.jpg](<M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 02.jpg>)
-![M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 03.jpg](<M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 03.jpg>)
-![M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 04.jpg](<M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 04.jpg>)
-![M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 05.jpg](<M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 05.jpg>)
+![M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 01.jpg](<71173736 - 01.jpg>)
+![M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 02.jpg](<71173736 - 02.jpg>)
+![M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 03.jpg](<71173736 - 03.jpg>)
+![M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 04.jpg](<71173736 - 04.jpg>)
+![M462A+M462B+M466+M497 - Equalizer Module - 71173736 - 05.jpg](<71173736 - 05.jpg>)

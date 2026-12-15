@@ -13,5 +13,5 @@ _(2)Ward Beck M466 Compressors_
 
 SAle is for 2 Ward beck compressor modules in very good condition.
 
-![M466 - Limiter Compressor Module - 61647478 - 01.jpg](<M466 - Limiter Compressor Module - 61647478 - 01.jpg>)
-![M466 - Limiter Compressor Module - 61647478 - 02.jpg](<M466 - Limiter Compressor Module - 61647478 - 02.jpg>)
+![M466 - Limiter Compressor Module - 61647478 - 01.jpg](<61647478 - 01.jpg>)
+![M466 - Limiter Compressor Module - 61647478 - 02.jpg](<61647478 - 02.jpg>)
