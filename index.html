@@ -101,6 +101,51 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 </tr>
 </tbody>
 </table>
+<!-- rumblings: tools/factory_rumblings.py --><h2 id="rumblings">Rumblings from the factory</h2><p><em>The Beck family answered the archive's questions. <a href="RUMBLINGS.md">RUMBLINGS.md</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/Oral-History.html">Oral History</a></em></p><h4>Bryston and the compressor</h4>
+<p><strong>Asked:</strong> Did Bryston copy the M466 and its simple design? Were there ties to that company?</p>
+<blockquote>
+<p>They supposedly copied a compressor? Hunh. I know they have very good mic pre-amps. Maybe the M666? Those were made mainly for use in the factory.</p>
+</blockquote><details><summary>About the whole factory (10)</summary><h4>What a channel cost</h4>
+<p><strong>Asked:</strong> Is there an original cost breakdown sheet per module?</p>
+<blockquote>
+<p>No, pretty much everything was custom ordered, but think in 1970|3 dollars: roughly $3000 per channel.</p>
+</blockquote><h4>The EDAC connectors</h4>
+<p><strong>Asked:</strong> The EDAC 56-pin and 38-pin connectors were on the earliest consoles (1973|6). Did WBS work with EDAC on the design?</p>
+<blockquote>
+<p>Often the idea was to take what was readily available from large, consistent manufacturers, then have them customize it for WBS, or we customized it for our needs.</p>
+</blockquote><h4>Hammond transformers</h4>
+<p><strong>Asked:</strong> Who was in charge of the transformer designs at Hammond? Why Hammond? Were the windings like the St. Ives transformers?</p>
+<blockquote>
+<p>Basically Dad was in charge of any and all designs. He oversaw ALL aspects; even when a team of designers had a project he would be there. Hammond are the best in the world; they could and would do anything for us. St. Ives did their thing and we did ours; that's why ours are much bigger. The original St. Ives transformers were military surplus, I believe. What was taken into consideration was the customer's needs: crosstalk, noise, oscillation, size.</p>
+</blockquote><h4>Over-engineered?</h4>
+<p><strong>Asked:</strong> Some call the products over-engineered. Is that why so many broadcasters invested in WBS?</p>
+<blockquote>
+<p>Especially compared to today's products (especially 99% of the 500-series modules). They were an investment and built to last.</p>
+</blockquote><h4>Crosstalk and the main focus</h4>
+<p><strong>Asked:</strong> When designing a module or console, was the main focus crosstalk?</p>
+<blockquote>
+<p>Not really. It was a consideration, but that was solved early on. The main focus was exceeding the customer's requirements, anticipating their real-world needs and future needs, and delivering it when they needed it.</p>
+</blockquote><h4>Faceplates</h4>
+<p><strong>Asked:</strong> Were the faceplates painted, etched and then varnished? What was the varnish?</p>
+<blockquote>
+<p>The early ones were engraved on a lovely old pantograph machine. Later they were silk-screened. The varnish was a clear coat like the one used on automobiles; not certain of the maker, but I believe an epoxy variant.</p>
+</blockquote><h4>Cleaning faders, pots and switches</h4>
+<p><strong>Asked:</strong> What is the best way to clean the switches, faders and pots? Can the pots be opened?</p>
+<blockquote>
+<p>For the faders I used Windex. Cleaning pots and switches is an entire essay. There is never a reason to open a pot. Clarostats cannot be opened, Bourns cannot be opened; the Allen-Bradley ones can be opened and taken apart. If you use any cleaner make certain you remove ALL of it: it can lift the carbon (cermet) from the elements if you are not careful.</p>
+</blockquote><h4>Custom pots</h4>
+<p><strong>Asked:</strong> A lot of custom pots were used; are there any new old stock left?</p>
+<blockquote>
+<p>They were all custom. Clarostat still holds the numbers; they can be purchased.</p>
+</blockquote><h4>Designing the L series</h4>
+<p><strong>Asked:</strong> How much prototyping and design went into the L series modules?</p>
+<blockquote>
+<p>TONNES. It had to meet the customer's specifications and my father's vision at the same time (believe me, that ain't easy!).</p>
+</blockquote><h4>Lamps and capacitors in stock</h4>
+<p><strong>Asked:</strong> The 387 bulbs and 22 µF 25 V capacitors: what was it like keeping that inventory?</p>
+<blockquote>
+<p>About 4 boxes. Whenever a run of Pendar modules with switches was called for, the bulbs were ordered at the same time. I believe WBS was solely responsible for keeping a few companies in business.</p>
+</blockquote></details><!-- /rumblings -->
 <h2>Connections and circuit (ideal SPICE model)</h2>
 <p><em>Drawn live from its RTO-144 connections: run the generator, turn the gain, watch the VU. Open the netlist to see how the model is built.</em></p>
 <div class="wbs-conn"><div class="wbs-face"><div class="wbs-live" data-m="M466" data-n="Compressor - Limiter" data-cat="DYNAMICS"></div><a class="wbs-panel-a" href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/MODULES/DYNAMICS/MODULES.DYNAMICS.M466-Limiter-Compressor-Module/MECHANICAL/M466%20-%20front%20panel.svg"><img class="wbs-panel" src="MECHANICAL/M466%20-%20front%20panel.svg" alt="M466 front panel" data-f="Modules/DYNAMICS/M466/MECHANICAL/M466 - front panel.svg" loading="lazy" onerror="wbsOff(this)"></a></div><div class="wbs-main"><div class="wbs-spice"></div><script type="application/json" class="wbs-spice-data">{"code":"M466","title":"Compressor - Limiter","rto":{"code":"M466","series":"L-EFFECT","type":"DYNAMICS","row_count":22,"impedance":{"line_in":600,"out":600},"note":null,"audio":[{"port":"A1","signal":"Dynamics-IN-LEFT","dir":"in","pos":"1","neg":"2","pad_pos":"1.A.1.P","pad_neg":"2.A.1.N"},{"port":"A2","signal":"Dynamics-OUT-LEFT","dir":"in","pos":"15","neg":"16","pad_pos":"15.A.2.P","pad_neg":"16.A.2.N"},{"port":"A3","signal":"Dynamics-IN-Right","dir":"in","pos":"1","neg":"2","pad_pos":"1.A.3.P","pad_neg":"2.A.3.N"},{"port":"A4","signal":"Dynamics-OUT-IN","dir":"in","pos":"15","neg":"16","pad_pos":"15.A.4.P","pad_neg":"16.A.4.N"},{"port":"B2","signal":"VU Meter","dir":"io","pos":"12","neg":"13","pad_pos":"12.B.2.P","pad_neg":"13.B.2.N"},{"port":"B3","signal":"COMP TIE - 1","dir":"io","pos":"10","neg":"9","pad_pos":"10.B.3.P","pad_neg":"9.B.3.N"},{"port":"B4","signal":"COMP TIE - 2","dir":"io","pos":"11","neg":"9","pad_pos":"11.B.4.P","pad_neg":"9.B.4.N"}],"bus_out":[],"bus_in":[],"power":[{"rail":"VEE-AUDIO","style":"NEW","volts":-25,"max_a":0.2,"supply":"19","ground":"20","link":2},{"rail":"VCC-AUDIO","style":"NEW","volts":25,"max_a":0.2,"supply":"21","ground":"20","link":1}],"jumpers":[],"logic":[{"signal":"STEREO TIE BUS","pin":"10"}],"chassis":"22"},"parts":[{"item":"6-106","title":"Mating Connector Pins Used Are","label":"6-106 Mating Connector Pins Used","href":"Register-Sub-assemblies-n-nnn.html#6-106","note":"Sub-assemblies (n-nnn)"},{"item":"8-109","title":"Booster Amplifier Component Layout","label":"8-109 Booster Amplifier Componen","href":"Register-Sub-assemblies-n-nnn.html#8-109","note":"Sub-assemblies (n-nnn)"},{"item":"4-109","title":"4-109A / OUTPUT AMPLIFIER / SCHEMATIC","label":"4-109 4-109A / OUTPUT AMPLIFIER ","href":"Register-Sub-assemblies-n-nnn.html#4-109","note":"Sub-assemblies (n-nnn)"}],"parents":[{"label":"76045","href":"Job-76045.html","note":"CFTO"},{"label":"77012","href":"Job-77012.html","note":"04-002 L2042 layout iss 5"},{"label":"77038","href":"Job-77038.html","note":"04-001 L3242 layout iss 1"},{"label":"78035","href":"Job-78035.html","note":"04-002 L3242A layout iss 1"},{"label":"78050","href":"Job-78050.html","note":"04-002 L2042A layout"},{"label":"840300","href":"Job-840300.html","note":"04-003"},{"label":"93021","href":"Job-93021.html","note":"TTC"},{"label":"WBSStSeriesStereoConsole","href":"#","note":"console / job"},{"label":"M464","href":"M464.html","note":"on 79 drawings with it: HP LP Filter"},{"label":"M462","href":"M462.html","note":"on 74 drawings with it"},{"label":"M467","href":"M467.html","note":"on 71 drawings with it"},{"label":"M466M","href":"M466M.html","note":"on 38 drawings with it: Meter Module"},{"label":"M498","href":"M498.html","note":"on 36 drawings with it: Stereo Setector"},{"label":"M457","href":"M457.html","note":"on 30 drawings with it: Pre-Mixer Module"},{"label":"M462A","href":"M462A.html","note":"on 27 drawings with it"},{"label":"M462B","href":"M462B.html","note":"on 27 drawings with it"}]}</script></div></div>
