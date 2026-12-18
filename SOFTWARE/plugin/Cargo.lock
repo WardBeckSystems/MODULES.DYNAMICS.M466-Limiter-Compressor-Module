@@ -2707,7 +2707,7 @@ dependencies = [
 
 [[package]]
 name = "wbs-m466"
-version = "26.12.18"
+version = "26.12.19"
 dependencies = [
  "nih_plug",
  "wbs-panel",
@@ -2715,7 +2715,7 @@ dependencies = [
 
 [[package]]
 name = "wbs-panel"
-version = "26.12.18"
+version = "26.12.19"
 dependencies = [
  "nih_plug",
  "nih_plug_egui",
@@ -3138,7 +3138,7 @@ checksum = "b9cc00251562a284751c9973bace760d86c0276c471b4be569fe6b068ee97a56"
 
 [[package]]
 name = "xtask"
-version = "26.12.18"
+version = "26.12.19"
 dependencies = [
  "nih_plug_xtask",
 ]
@@ -3170,15 +3170,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[patch.unused]]
-name = "wbs-m462a"
-version = "26.12.12"
-
-[[patch.unused]]
-name = "wbs-ambient-compensator"
+name = "wbs-variable-filter"
 version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-fir-filter"
+name = "wbs-crossover"
+version = "26.12.13"
+
+[[patch.unused]]
+name = "wbs-expander"
 version = "26.12.13"
 
 [[patch.unused]]
@@ -3186,12 +3186,20 @@ name = "wbs-parametric-eq"
 version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-graphic-eq"
+name = "wbs-leveler"
 version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-m464"
-version = "26.12.12"
+name = "wbs-m406b"
+version = "26.12.18"
+
+[[patch.unused]]
+name = "wbs-m423"
+version = "26.12.13"
+
+[[patch.unused]]
+name = "wbs-m402b"
+version = "26.12.18"
 
 [[patch.unused]]
 name = "wbs-filter-design"
@@ -3202,39 +3210,19 @@ name = "wbs-inserts"
 version = "26.12.18"
 
 [[patch.unused]]
-name = "wbs-rta"
-version = "26.12.13"
-
-[[patch.unused]]
-name = "wbs-pitch-shifter"
-version = "26.12.13"
-
-[[patch.unused]]
-name = "wbs-m425"
-version = "26.12.13"
-
-[[patch.unused]]
-name = "wbs-m406b"
-version = "26.12.18"
-
-[[patch.unused]]
-name = "wbs-m462b"
-version = "26.12.12"
-
-[[patch.unused]]
-name = "wbs-m466"
+name = "wbs-m462"
 version = "26.12.18"
 
 [[patch.unused]]
 name = "wbs-m467"
-version = "26.12.12"
+version = "26.12.18"
 
 [[patch.unused]]
-name = "wbs-feedback-suppressor"
+name = "wbs-flanger"
 version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-crossover"
+name = "wbs-feedback-suppressor"
 version = "26.12.13"
 
 [[patch.unused]]
@@ -3242,39 +3230,43 @@ name = "wbs-frequency-shifter"
 version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-generators"
-version = "1.0.0"
-
-[[patch.unused]]
-name = "wbs-m423"
+name = "wbs-ambient-compensator"
 version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-variable-filter"
+name = "wbs-fir-filter"
 version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-leveler"
-version = "26.12.13"
-
-[[patch.unused]]
-name = "wbs-m462"
-version = "26.12.12"
+name = "wbs-m462b"
+version = "26.12.18"
 
 [[patch.unused]]
 name = "wbs-m468s"
 version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-m402b"
-version = "26.12.12"
+name = "wbs-m425"
+version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-m404"
-version = "26.12.12"
+name = "wbs-pitch-shifter"
+version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-expander"
+name = "wbs-m462a"
+version = "26.12.18"
+
+[[patch.unused]]
+name = "wbs-rta"
+version = "26.12.13"
+
+[[patch.unused]]
+name = "wbs-m464"
+version = "26.12.18"
+
+[[patch.unused]]
+name = "wbs-multi-tap-echo"
 version = "26.12.13"
 
 [[patch.unused]]
@@ -3282,13 +3274,21 @@ name = "wbs-rms-limiter"
 version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-flanger"
-version = "26.12.13"
+name = "wbs-generators"
+version = "1.0.0"
 
 [[patch.unused]]
 name = "wbs-transfer-function"
 version = "26.12.13"
 
 [[patch.unused]]
-name = "wbs-multi-tap-echo"
+name = "wbs-m466"
+version = "26.12.18"
+
+[[patch.unused]]
+name = "wbs-m404"
+version = "26.12.18"
+
+[[patch.unused]]
+name = "wbs-graphic-eq"
 version = "26.12.13"
