@@ -4,7 +4,7 @@
 
 ## M460+M460M+M462+M464+M466+M466M+M470C+M472+M473+M479 - Input Module - 1701073734921783
 
-**LIVE** · CA$1,176 · 2026|59-12-14 · Kitchener, ON · [details](<M460 - 1701073734921783/item.md>)
+**ENDED** · CA$1,176 · 2026|59-12-14 · Kitchener, ON · [details](<M460 - 1701073734921783/item.md>)
 
 <a href="M460%20-%201701073734921783/1701073734921783%20-%2001.jpg"><img src="M460%20-%201701073734921783/1701073734921783%20-%2001.jpg" width="200" alt="M460+M460M+M462+M464+M466+M466M+M470C+M472+M473+M479 - Input Module - 1701073734921783 - 01.jpg"></a>
 <a href="M460%20-%201701073734921783/1701073734921783%20-%2002.jpg"><img src="M460%20-%201701073734921783/1701073734921783%20-%2002.jpg" width="200" alt="M460+M460M+M462+M464+M466+M466M+M470C+M472+M473+M479 - Input Module - 1701073734921783 - 02.jpg"></a>
@@ -84,7 +84,7 @@ _and 4 more in [M460+M460M+M462+M464+M466+M466M+M470C+M472+M473+M479 - Input Mod
 
 ## M466 - Limiter Compressor Module - 34846763
 
-**SOLD** · $272.63 · 2020|53-07-24 · Summerland, Canada · [details](<M466 - 34846763/item.md>)
+**SOLD** · $272.57 · 2020|53-07-24 · Summerland, Canada · [details](<M466 - 34846763/item.md>)
 
 <a href="M466%20-%2034846763/34846763%20-%2001.jpg"><img src="M466%20-%2034846763/34846763%20-%2001.jpg" width="200" alt="M466 - Limiter Compressor Module - 34846763 - 01.jpg"></a>
 <a href="M466%20-%2034846763/34846763%20-%2002.jpg"><img src="M466%20-%2034846763/34846763%20-%2002.jpg" width="200" alt="M466 - Limiter Compressor Module - 34846763 - 02.jpg"></a>

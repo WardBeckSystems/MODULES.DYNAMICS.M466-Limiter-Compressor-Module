@@ -1,6 +1,6 @@
 # M460+M460M+M462+M464+M466+M466M+M470C+M472+M473+M479 - Input Module - 1701073734921783
 
-**LIVE** · CA$1,176 · 2026|59-12-14 · Kitchener, ON
+**ENDED** · CA$1,176 · 2026|59-12-14 · Kitchener, ON
 
 _It's The Great Ward Beckoning Charlie Brown! - Short Run Racked Modules of all kinds!_
 

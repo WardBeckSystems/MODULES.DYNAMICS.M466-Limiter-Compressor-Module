@@ -1,6 +1,6 @@
 # M466 - Limiter Compressor Module - 34846763
 
-**SOLD** · $272.63 · 2020|53-07-24 · Summerland, Canada
+**SOLD** · $272.57 · 2020|53-07-24 · Summerland, Canada
 
 _Ward Beck  M466_
 
@@ -8,6 +8,19 @@ _Ward Beck  M466_
 - Seen on: Reverb
 - Condition: Good
 - Link: https://reverb.com/item/34846763-ward-beck-m466
+
+## Prices
+
+| Date | Price | State |
+|---|---|---|
+| 2026|59-12-14 | 270.68 USD | SOLD |
+| 2026|59-12-14 | 271.15 USD | SOLD |
+| 2026|59-12-14 | 271.38 USD | SOLD |
+| 2026|59-12-14 | 271.72 USD | SOLD |
+| 2026|59-12-14 | 271.87 USD | SOLD |
+| 2026|59-12-14 | 272.04 USD | SOLD |
+| 2026|59-12-14 | 272.57 USD | SOLD |
+| 2026|59-12-14 | 272.63 USD | SOLD |
 
 ## Description
 
