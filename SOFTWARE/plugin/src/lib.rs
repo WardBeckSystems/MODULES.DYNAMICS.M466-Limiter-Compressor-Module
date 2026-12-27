@@ -2,7 +2,7 @@
 //! Ward-Beck M466 Compressor - Limiter (1976|9).
 //!
 //! `dsp` is the signal path on its own (used by the Ward-Beck Audio Tap). With the default feature `vst`
-//! this crate is also a full VST3 / CLAP plugin whose editor is the M466 front panel.
+//! this crate is also a full VST3 / CLAP (CLever Audio Plug-in) plugin whose editor is the M466 front panel.
 
 pub mod dsp;
 
@@ -31,8 +31,8 @@ mod plugin {
     }
 
     impl Telemetry {
-        pub fn get(a: &AtomicU32) -> f32 {
-            f32::from_bits(a.load(Ordering::Relaxed))
+        pub fn get(reading: &AtomicU32) -> f32 {
+            f32::from_bits(reading.load(Ordering::Relaxed))
         }
     }
 
@@ -76,33 +76,33 @@ mod plugin {
 
     impl Default for M466Params {
         fn default() -> Self {
-            let d = Settings::default();
+            let defaults = Settings::default();
             M466Params {
                 editor_state: crate::editor::default_state(),
-                insert: BoolParam::new("INS", d.insert),
-                comp: BoolParam::new("COMP", d.comp),
-                lim: BoolParam::new("LIM", d.lim),
-                de_ess: BoolParam::new("D S", d.de_ess),
-                meter_vu: BoolParam::new("GR / VU", d.meter_vu),
-                sens: FloatParam::new("SENS", d.sens_db, FloatRange::Linear { min: -8.0, max: 10.0 })
+                insert: BoolParam::new("INS", defaults.insert),
+                comp: BoolParam::new("COMP", defaults.comp),
+                lim: BoolParam::new("LIM", defaults.lim),
+                de_ess: BoolParam::new("D S", defaults.de_ess),
+                meter_vu: BoolParam::new("GR / VU", defaults.meter_vu),
+                sens: FloatParam::new("SENS", defaults.sens_db, FloatRange::Linear { min: -8.0, max: 10.0 })
                     .with_unit(" dB")
                     .with_smoother(SmoothingStyle::Linear(20.0))
                     .with_value_to_string(formatters::v2s_f32_rounded(1)),
-                comp_thld: FloatParam::new("COMP THLD", d.comp_thld_db, FloatRange::Linear { min: -20.0, max: 0.0 })
+                comp_thld: FloatParam::new("COMP THLD", defaults.comp_thld_db, FloatRange::Linear { min: -20.0, max: 0.0 })
                     .with_unit(" dB")
                     .with_value_to_string(formatters::v2s_f32_rounded(1)),
                 slope: IntParam::new("SLOPE", 1, IntRange::Linear { min: 0, max: 4 })
-                    .with_value_to_string(Arc::new(|i| format!("{}:1", SLOPES[i.clamp(0, 4) as usize])))
-                    .with_string_to_value(Arc::new(|s| {
-                        let v: f32 = s.trim_end_matches(":1").trim().parse().ok()?;
-                        SLOPES.iter().position(|x| (*x - v).abs() < 0.01).map(|i| i as i32)
+                    .with_value_to_string(Arc::new(|position| format!("{}:1", SLOPES[position.clamp(0, 4) as usize])))
+                    .with_string_to_value(Arc::new(|string| {
+                        let value: f32 = string.trim_end_matches(":1").trim().parse().ok()?;
+                        SLOPES.iter().position(|slope| (*slope - value).abs() < 0.01).map(|position| position as i32)
                     })),
-                comp_rls: release("COMP RLS", d.comp_rls_s),
-                lim_thld: FloatParam::new("LIMIT THLD", d.lim_thld_db, FloatRange::Linear { min: 0.0, max: 20.0 })
+                comp_rls: release("COMP RLS", defaults.comp_rls_s),
+                lim_thld: FloatParam::new("LIMIT THLD", defaults.lim_thld_db, FloatRange::Linear { min: 0.0, max: 20.0 })
                     .with_unit(" dB")
                     .with_value_to_string(formatters::v2s_f32_rounded(1)),
-                lim_rls: release("LIMIT RLS", d.lim_rls_s),
-                ds_freq: FloatParam::new("DS-NG", d.ds_hz, FloatRange::Skewed { min: 1000.0, max: 8000.0, factor: FloatRange::skew_factor(-1.0) })
+                lim_rls: release("LIMIT RLS", defaults.lim_rls_s),
+                ds_freq: FloatParam::new("DS-NG", defaults.ds_hz, FloatRange::Skewed { min: 1000.0, max: 8000.0, factor: FloatRange::skew_factor(-1.0) })
                     .with_value_to_string(formatters::v2s_f32_hz_then_khz(1))
                     .with_string_to_value(formatters::s2v_f32_hz_then_khz()),
             }
@@ -112,43 +112,43 @@ mod plugin {
     impl M466Params {
         pub fn settings(&self) -> Settings { self.settings_block(1) }
 
-        /// The panel's settings for a block of `n` samples: SENS's smoother steps the whole block (one step a block
-        /// took its 20 ms glide some 10 s at 512-sample blocks)
-        pub fn settings_block(&self, n: usize) -> Settings {
+        /// The panel's settings for a block of `sample_count` samples: SENS's smoother steps the whole block (one step a block
+        /// took its 20 milliseconds glide some 10 seconds at 512-sample blocks)
+        pub fn settings_block(&self, sample_count: usize) -> Settings {
             Settings {
                 insert: self.insert.value(),
                 comp: self.comp.value(),
                 lim: self.lim.value(),
                 de_ess: self.de_ess.value(),
                 meter_vu: self.meter_vu.value(),
-                sens_db: self.sens.smoothed.next_step(n.max(1) as u32),
+                sens_db: self.sens.smoothed.next_step(sample_count.max(1) as u32),
                 comp_thld_db: self.comp_thld.value(),
                 slope: SLOPES[self.slope.value().clamp(0, 4) as usize],
                 comp_rls_s: self.comp_rls.value(),
                 lim_thld_db: self.lim_thld.value(),
                 lim_rls_s: self.lim_rls.value(),
                 ds_hz: self.ds_freq.value(),
-                // the deep settings are the XTM's: the plugin keeps the panel's
+                // the deep settings are the XTM (Ward-Beck XTM console)'s: the plugin keeps the panel's
                 ..Settings::default()
             }
         }
 
-        /// The same settings from plain parameter values looked up by parameter id (bool 0 / 1, int and enum as
-        /// their index): how a host outside nih-plug (the Pro Tools build) drives the DSP.
-        pub fn settings_from(v: &dyn Fn(&str) -> f32) -> Settings {
+        /// The same settings from plain parameter values looked up by parameter id (boolean 0 / 1, integer and enum as
+        /// their index): how a host outside nih-plug (the Pro Tools build) drives the DSP (Digital Signal Processing).
+        pub fn settings_from(value_of: &dyn Fn(&str) -> f32) -> Settings {
             Settings {
-                insert: (v("ins") > 0.5),
-                comp: (v("comp") > 0.5),
-                lim: (v("lim") > 0.5),
-                de_ess: (v("ds") > 0.5),
-                meter_vu: (v("grvu") > 0.5),
-                sens_db: v("sens"),
-                comp_thld_db: v("cthld"),
-                slope: SLOPES[(v("slope").round() as i32).clamp(0, 4) as usize],
-                comp_rls_s: v("crls"),
-                lim_thld_db: v("lthld"),
-                lim_rls_s: v("lrls"),
-                ds_hz: v("dsng"),
+                insert: (value_of("ins") > 0.5),
+                comp: (value_of("comp") > 0.5),
+                lim: (value_of("lim") > 0.5),
+                de_ess: (value_of("ds") > 0.5),
+                meter_vu: (value_of("grvu") > 0.5),
+                sens_db: value_of("sens"),
+                comp_thld_db: value_of("cthld"),
+                slope: SLOPES[(value_of("slope").round() as i32).clamp(0, 4) as usize],
+                comp_rls_s: value_of("crls"),
+                lim_thld_db: value_of("lthld"),
+                lim_rls_s: value_of("lrls"),
+                ds_hz: value_of("dsng"),
                 ..Settings::default()
             }
         }
@@ -187,7 +187,7 @@ mod plugin {
             self.params.clone()
         }
 
-        fn editor(&mut self, _async_executor: AsyncExecutor<Self>) -> Option<Box<dyn Editor>> {
+        fn editor(&mut self, _asynchronous_executor: AsyncExecutor<Self>) -> Option<Box<dyn Editor>> {
             crate::editor::create(self.params.clone(), self.telemetry.clone())
         }
 
@@ -205,18 +205,18 @@ mod plugin {
             self.dsp.reset();
         }
 
-        fn process(&mut self, buffer: &mut Buffer, _aux: &mut AuxiliaryBuffers, _context: &mut impl ProcessContext<Self>) -> ProcessStatus {
+        fn process(&mut self, buffer: &mut Buffer, _auxiliary: &mut AuxiliaryBuffers, _context: &mut impl ProcessContext<Self>) -> ProcessStatus {
             self.dsp.set(self.params.settings_block(buffer.samples()));
             self.dsp.process(buffer.as_slice());
-            let m = self.dsp.meters;
-            let t = &self.telemetry;
-            t.comp_gr.store(m.comp_gr_db.to_bits(), Ordering::Relaxed);
-            t.lim_gr.store(m.lim_gr_db.to_bits(), Ordering::Relaxed);
-            t.out_db.store(m.out_dbfs.to_bits(), Ordering::Relaxed);
-            t.led6.store(m.led6, Ordering::Relaxed);
-            t.led12.store(m.led12, Ordering::Relaxed);
-            t.comp_led.store(m.comp_led, Ordering::Relaxed);
-            t.lim_led.store(m.lim_led, Ordering::Relaxed);
+            let meters = self.dsp.meters;
+            let telemetry = &self.telemetry;
+            telemetry.comp_gr.store(meters.comp_gr_db.to_bits(), Ordering::Relaxed);
+            telemetry.lim_gr.store(meters.lim_gr_db.to_bits(), Ordering::Relaxed);
+            telemetry.out_db.store(meters.out_dbfs.to_bits(), Ordering::Relaxed);
+            telemetry.led6.store(meters.led6, Ordering::Relaxed);
+            telemetry.led12.store(meters.led12, Ordering::Relaxed);
+            telemetry.comp_led.store(meters.comp_led, Ordering::Relaxed);
+            telemetry.lim_led.store(meters.lim_led, Ordering::Relaxed);
             ProcessStatus::Normal
         }
     }
@@ -240,13 +240,13 @@ mod plugin {
 
         #[test]
         fn settings_from_matches_settings() {
-            let p = M466Params::default();
-            let map = p.param_map();
-            let v = |id: &str| {
-                let (_, ptr, _) = map.iter().find(|(i, _, _)| i == id).expect(id);
-                unsafe { ptr.unmodulated_plain_value() }
+            let parameters = M466Params::default();
+            let map = parameters.param_map();
+            let value_of = |id: &str| {
+                let (_, pointer, _) = map.iter().find(|(name, _, _)| name == id).expect(id);
+                unsafe { pointer.unmodulated_plain_value() }
             };
-            assert_eq!(format!("{:?}", M466Params::settings_from(&v)), format!("{:?}", p.settings()));
+            assert_eq!(format!("{:?}", M466Params::settings_from(&value_of)), format!("{:?}", parameters.settings()));
         }
     }
 
