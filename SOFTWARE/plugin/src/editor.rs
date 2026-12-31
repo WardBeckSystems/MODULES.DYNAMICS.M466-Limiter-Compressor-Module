@@ -26,17 +26,17 @@ impl Wiring for M466Wiring<'_> {
     fn bind(&self, key: &str) -> Option<Bind> {
         let p = self.p;
         Some(match key {
-            "insert" => Bind::param(&p.insert),
-            "comp" => Bind::param(&p.comp),
-            "lim" => Bind::param(&p.lim),
-            "de_ess" => Bind::param(&p.de_ess),
-            "meter_vu" => Bind::param(&p.meter_vu),
-            "sens_db" => Bind::param(&p.sens),
-            "comp_thld_db" => Bind::param(&p.comp_thld),
-            "comp_rls_s" => Bind::param(&p.comp_rls),
-            "lim_thld_db" => Bind::param(&p.lim_thld),
-            "lim_rls_s" => Bind::param(&p.lim_rls),
-            "ds_hz" => Bind::param(&p.ds_freq),
+            "insert" => Bind::parameter(&p.insert),
+            "comp" => Bind::parameter(&p.comp),
+            "lim" => Bind::parameter(&p.lim),
+            "de_ess" => Bind::parameter(&p.de_ess),
+            "meter_vu" => Bind::parameter(&p.meter_vu),
+            "sens_db" => Bind::parameter(&p.sens),
+            "comp_thld_db" => Bind::parameter(&p.comp_thld),
+            "comp_rls_s" => Bind::parameter(&p.comp_rls),
+            "lim_thld_db" => Bind::parameter(&p.lim_thld),
+            "lim_rls_s" => Bind::parameter(&p.lim_rls),
+            "ds_hz" => Bind::parameter(&p.ds_freq),
             // the face turns the ratio, the parameter is its switch position
             "slope" => Bind::mapped(
                 &p.slope,

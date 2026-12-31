@@ -2716,7 +2716,7 @@ dependencies = [
 [[package]]
 name = "wbs-panel"
 version = "26.12.30"
-source = "git+https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core#4e3b32a6bee929b389d24a4d9ce823120c41f9a4"
+source = "git+https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core#330cb6cf2c44ee3fa30242064b1250e376b25be6"
 dependencies = [
  "nih_plug",
  "nih_plug_egui",
