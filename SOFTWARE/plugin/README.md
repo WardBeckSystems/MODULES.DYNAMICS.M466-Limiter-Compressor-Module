@@ -1,6 +1,6 @@
 # M466 Compressor - Limiter: plugin
 
-Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow.
+Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow. Tests: [TEST.md](TEST.md).
 
 The Ward-Beck M466 Compressor - Limiter (1976|9) as a **VST3 / CLAP plugin** with its front panel, and
 as the DSP the **Ward-Beck Audio Tap** runs as an insert.
@@ -30,7 +30,7 @@ Knobs: drag up / down (Shift = fine), scroll to nudge, double-click for the defa
 ```bash
 cargo xtask bundle wbs-m466 --release        # target/bundled/wbs-m466.vst3 and wbs-m466.clap
 cargo run --release --features standalone --bin wbs-m466-standalone   # the panel in a window (JACK, or --backend dummy)
-cargo test --no-default-features             # the DSP's tests
+cargo test --locked --no-default-features    # the DSP's tests, as the release runs them (all tests: TEST.md)
 ```
 
 Copy `wbs-m466.vst3` to `~/.vst3` (Linux), `%COMMONPROGRAMFILES%\VST3` (Windows) or
