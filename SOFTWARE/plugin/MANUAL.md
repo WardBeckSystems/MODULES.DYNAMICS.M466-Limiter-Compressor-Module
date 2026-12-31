@@ -106,6 +106,13 @@ meters, plus two deep settings not on the plugin panel: the compressor attack (0
 knee (0 … 20 dB, default 0 = hard). The inserts also offer M466L (limiter), M466D (de-esser) and M466C (compressor),
 each this DSP with one circuit switched in.
 
+## Check-in with the Audio Tap
+
+While an instance is loaded in a DAW (Digital Audio Workstation), it tells a Ward-Beck Audio Tap on the same computer
+that it is there: every 30 seconds it sends its model, name, format (VST3, CLAP or standalone), version and the name of
+the host program to `http://127.0.0.1:8467/api/daw`. The XTM's M5212 DOWNLOADS module then lists it. Nothing leaves the
+computer, no audio is sent, and with no Tap running nothing happens.
+
 ## Specifications
 
 | | |
@@ -116,7 +123,7 @@ each this DSP with one circuit switched in.
 | Latency | 0 samples |
 | Parameters | 12 |
 | Automation | read once per audio block |
-| Version | 26.12.7 |
+| Version | 26.12.30 |
 | IDs | CLAP `ca.ward-beck.m466`; VST3 category Fx / Dynamics |
 
 ## Troubleshooting
