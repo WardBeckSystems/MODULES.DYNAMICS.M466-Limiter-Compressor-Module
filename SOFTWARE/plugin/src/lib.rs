@@ -21,13 +21,13 @@ mod plugin {
     /// Meter readings handed from the audio thread to the panel.
     #[derive(Default)]
     pub struct Telemetry {
-        pub comp_gr: AtomicU32,
-        pub lim_gr: AtomicU32,
-        pub out_db: AtomicU32,
+        pub compressor_gain_reduction: AtomicU32,
+        pub limiter_gain_reduction: AtomicU32,
+        pub output_decibels: AtomicU32,
         pub led6: AtomicBool,
         pub led12: AtomicBool,
-        pub comp_led: AtomicBool,
-        pub lim_led: AtomicBool,
+        pub compressor_led: AtomicBool,
+        pub limiter_led: AtomicBool,
     }
 
     impl Telemetry {
@@ -45,27 +45,27 @@ mod plugin {
         #[id = "ins"]
         pub insert: BoolParam,
         #[id = "comp"]
-        pub comp: BoolParam,
+        pub compressor: BoolParam,
         #[id = "lim"]
-        pub lim: BoolParam,
+        pub limiter: BoolParam,
         #[id = "ds"]
-        pub de_ess: BoolParam,
+        pub de_esser: BoolParam,
         #[id = "grvu"]
         pub meter_vu: BoolParam,
         #[id = "sens"]
         pub sens: FloatParam,
         #[id = "cthld"]
-        pub comp_thld: FloatParam,
+        pub compressor_threshold: FloatParam,
         #[id = "slope"]
         pub slope: IntParam,
         #[id = "crls"]
-        pub comp_rls: FloatParam,
+        pub compressor_release: FloatParam,
         #[id = "lthld"]
-        pub lim_thld: FloatParam,
+        pub limiter_threshold: FloatParam,
         #[id = "lrls"]
-        pub lim_rls: FloatParam,
+        pub limiter_release: FloatParam,
         #[id = "dsng"]
-        pub ds_freq: FloatParam,
+        pub de_esser_frequency: FloatParam,
     }
 
     fn release(name: &str, default: f32) -> FloatParam {
@@ -80,15 +80,15 @@ mod plugin {
             M466Params {
                 editor_state: crate::editor::default_state(),
                 insert: BoolParam::new("INS", defaults.insert),
-                comp: BoolParam::new("COMP", defaults.comp),
-                lim: BoolParam::new("LIM", defaults.lim),
-                de_ess: BoolParam::new("D S", defaults.de_ess),
+                compressor: BoolParam::new("COMP", defaults.comp),
+                limiter: BoolParam::new("LIM", defaults.lim),
+                de_esser: BoolParam::new("D S", defaults.de_ess),
                 meter_vu: BoolParam::new("GR / VU", defaults.meter_vu),
                 sens: FloatParam::new("SENS", defaults.sens_db, FloatRange::Linear { min: -8.0, max: 10.0 })
                     .with_unit(" dB")
                     .with_smoother(SmoothingStyle::Linear(20.0))
                     .with_value_to_string(formatters::v2s_f32_rounded(1)),
-                comp_thld: FloatParam::new("COMP THLD", defaults.comp_thld_db, FloatRange::Linear { min: -20.0, max: 0.0 })
+                compressor_threshold: FloatParam::new("COMP THLD", defaults.comp_thld_db, FloatRange::Linear { min: -20.0, max: 0.0 })
                     .with_unit(" dB")
                     .with_value_to_string(formatters::v2s_f32_rounded(1)),
                 slope: IntParam::new("SLOPE", 1, IntRange::Linear { min: 0, max: 4 })
@@ -97,12 +97,12 @@ mod plugin {
                         let value: f32 = string.trim_end_matches(":1").trim().parse().ok()?;
                         SLOPES.iter().position(|slope| (*slope - value).abs() < 0.01).map(|position| position as i32)
                     })),
-                comp_rls: release("COMP RLS", defaults.comp_rls_s),
-                lim_thld: FloatParam::new("LIMIT THLD", defaults.lim_thld_db, FloatRange::Linear { min: 0.0, max: 20.0 })
+                compressor_release: release("COMP RLS", defaults.comp_rls_s),
+                limiter_threshold: FloatParam::new("LIMIT THLD", defaults.lim_thld_db, FloatRange::Linear { min: 0.0, max: 20.0 })
                     .with_unit(" dB")
                     .with_value_to_string(formatters::v2s_f32_rounded(1)),
-                lim_rls: release("LIMIT RLS", defaults.lim_rls_s),
-                ds_freq: FloatParam::new("DS-NG", defaults.ds_hz, FloatRange::Skewed { min: 1000.0, max: 8000.0, factor: FloatRange::skew_factor(-1.0) })
+                limiter_release: release("LIMIT RLS", defaults.lim_rls_s),
+                de_esser_frequency: FloatParam::new("DS-NG", defaults.ds_hz, FloatRange::Skewed { min: 1000.0, max: 8000.0, factor: FloatRange::skew_factor(-1.0) })
                     .with_value_to_string(formatters::v2s_f32_hz_then_khz(1))
                     .with_string_to_value(formatters::s2v_f32_hz_then_khz()),
             }
@@ -117,17 +117,17 @@ mod plugin {
         pub fn settings_block(&self, sample_count: usize) -> Settings {
             Settings {
                 insert: self.insert.value(),
-                comp: self.comp.value(),
-                lim: self.lim.value(),
-                de_ess: self.de_ess.value(),
+                comp: self.compressor.value(),
+                lim: self.limiter.value(),
+                de_ess: self.de_esser.value(),
                 meter_vu: self.meter_vu.value(),
                 sens_db: self.sens.smoothed.next_step(sample_count.max(1) as u32),
-                comp_thld_db: self.comp_thld.value(),
+                comp_thld_db: self.compressor_threshold.value(),
                 slope: SLOPES[self.slope.value().clamp(0, 4) as usize],
-                comp_rls_s: self.comp_rls.value(),
-                lim_thld_db: self.lim_thld.value(),
-                lim_rls_s: self.lim_rls.value(),
-                ds_hz: self.ds_freq.value(),
+                comp_rls_s: self.compressor_release.value(),
+                lim_thld_db: self.limiter_threshold.value(),
+                lim_rls_s: self.limiter_release.value(),
+                ds_hz: self.de_esser_frequency.value(),
                 // the deep settings are the XTM (Ward-Beck XTM console)'s: the plugin keeps the panel's
                 ..Settings::default()
             }
@@ -219,13 +219,13 @@ mod plugin {
             self.dsp.process(buffer.as_slice());
             let meters = self.dsp.meters;
             let telemetry = &self.telemetry;
-            telemetry.comp_gr.store(meters.comp_gr_db.to_bits(), Ordering::Relaxed);
-            telemetry.lim_gr.store(meters.lim_gr_db.to_bits(), Ordering::Relaxed);
-            telemetry.out_db.store(meters.out_dbfs.to_bits(), Ordering::Relaxed);
+            telemetry.compressor_gain_reduction.store(meters.comp_gr_db.to_bits(), Ordering::Relaxed);
+            telemetry.limiter_gain_reduction.store(meters.lim_gr_db.to_bits(), Ordering::Relaxed);
+            telemetry.output_decibels.store(meters.out_dbfs.to_bits(), Ordering::Relaxed);
             telemetry.led6.store(meters.led6, Ordering::Relaxed);
             telemetry.led12.store(meters.led12, Ordering::Relaxed);
-            telemetry.comp_led.store(meters.comp_led, Ordering::Relaxed);
-            telemetry.lim_led.store(meters.lim_led, Ordering::Relaxed);
+            telemetry.compressor_led.store(meters.comp_led, Ordering::Relaxed);
+            telemetry.limiter_led.store(meters.lim_led, Ordering::Relaxed);
             ProcessStatus::Normal
         }
     }
@@ -262,7 +262,10 @@ mod plugin {
     #[cfg(test)]
     mod check_in_tests {
         use super::*;
-        use std::cell::RefCell;
+        use std::cell::{Cell, RefCell};
+        use std::io::{Read, Write};
+        use std::net::TcpListener;
+        use std::time::{Duration, Instant};
 
         thread_local! {
             /// What the stand-in was told, in order. Each test has a thread, and so a list, of its own.
@@ -310,6 +313,71 @@ mod plugin {
             assert_eq!(heard(), [started.clone()]);
             drop(plugin);
             assert_eq!(heard(), [started, "stop".into()]);
+        }
+
+        thread_local! {
+            /// The port of the stand-in Tap of the test that runs on this thread.
+            static STAND_IN_TAP_PORT: Cell<u16> = const { Cell::new(0) };
+        }
+
+        /// The real check-in, sent to the stand-in Tap in place of the Tap a person may be using.
+        fn start_to_stand_in_tap(model: &str, name: &str, format: &str, version: &str) -> Box<dyn Send> {
+            Box::new(wbs_panel::CheckIn::start_to(STAND_IN_TAP_PORT.get(), model, name, format, version))
+        }
+
+        /// Takes the connections that wait at the stand-in Tap, for at most `patience` when none waits yet, and answers
+        /// each as the Tap does. Gives the requests.
+        fn requests_waiting(tap: &TcpListener, patience: Duration) -> Vec<String> {
+            let (deadline, mut requests) = (Instant::now() + patience, Vec::new());
+            loop {
+                match tap.accept() {
+                    Ok((mut stream, _)) => {
+                        stream.set_nonblocking(false).unwrap();
+                        stream.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+                        let (mut received, mut chunk) = (Vec::new(), [0u8; 1024]);
+                        while received.last() != Some(&b'}') {
+                            let length = stream.read(&mut chunk).unwrap();
+                            assert!(length > 0, "the check-in closed before its body ended");
+                            received.extend_from_slice(&chunk[..length]);
+                        }
+                        stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n").unwrap();
+                        requests.push(String::from_utf8(received).unwrap());
+                    }
+                    Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                        if !requests.is_empty() || Instant::now() >= deadline {
+                            return requests;
+                        }
+                        std::thread::sleep(Duration::from_millis(5));
+                    }
+                    Err(error) => panic!("the stand-in Tap could not accept: {error}"),
+                }
+            }
+        }
+
+        #[test]
+        fn checks_in_with_stand_in_tap_once_and_stops_at_removal() {
+            // end to end: the plug-in, the real check-in thread and its real request, with a listener on a port of this
+            // test's own standing where the Audio Tap stands
+            let tap = TcpListener::bind("127.0.0.1:0").unwrap();
+            tap.set_nonblocking(true).unwrap();
+            STAND_IN_TAP_PORT.set(tap.local_addr().unwrap().port());
+            let mut plugin = M466Plugin { start_check_in: start_to_stand_in_tap, ..M466Plugin::default() };
+            for sample_rate in [44100.0, 48000.0, 96000.0] {
+                let configuration = BufferConfig { sample_rate, min_buffer_size: None, max_buffer_size: 512, process_mode: ProcessMode::Realtime };
+                assert!(nih_plug::prelude::Plugin::initialize(&mut plugin, &AudioIOLayout::const_default(), &configuration, &mut Host));
+            }
+            let requests = requests_waiting(&tap, Duration::from_secs(5));
+            assert_eq!(requests.len(), 1, "three starts by the host give one check-in: {requests:?}");
+            assert!(requests[0].starts_with("POST /api/daw HTTP/1.1\r\n"), "{requests:?}");
+            let version = format!("\"version\":\"{}\"", env!("CARGO_PKG_VERSION"));
+            for field in ["\"model\":\"M466\"", "\"name\":\"COMPRESSOR - LIMITER\"", "\"format\":\"CLAP\"", version.as_str()] {
+                assert!(requests[0].contains(field), "{field} is not in {requests:?}");
+            }
+            // removal stops the check-in: the drop waits for its thread, so nothing is on its way after it
+            let removal_started = Instant::now();
+            drop(plugin);
+            assert!(removal_started.elapsed() < Duration::from_secs(5), "removal waited for the 30-second check-in");
+            assert_eq!(requests_waiting(&tap, Duration::from_millis(50)), Vec::<String>::new(), "a check-in after removal");
         }
     }
 
