@@ -154,17 +154,26 @@ mod plugin {
         }
     }
 
+    /// Starts one check-in with the Audio Tap: module, name, format and version. It lasts until what it gives is dropped.
+    /// Why: the tests put a stand-in here, because the real one posts to the Tap a person may be using.
+    type StartCheckIn = fn(&str, &str, &str, &str) -> Box<dyn Send>;
+
+    fn start_check_in(model: &str, name: &str, format: &str, version: &str) -> Box<dyn Send> {
+        Box::new(wbs_panel::CheckIn::start(model, name, format, version))
+    }
+
     pub struct M466Plugin {
         params: Arc<M466Params>,
         dsp: M466,
         telemetry: Arc<Telemetry>,
         /// The check-in with the Audio Tap on this computer (None until the host first initialises the plug-in).
-        check_in: Option<wbs_panel::CheckIn>,
+        check_in: Option<Box<dyn Send>>,
+        start_check_in: StartCheckIn,
     }
 
     impl Default for M466Plugin {
         fn default() -> Self {
-            M466Plugin { params: Arc::new(M466Params::default()), dsp: M466::new(48000.0), telemetry: Arc::new(Telemetry::default()), check_in: None }
+            M466Plugin { params: Arc::new(M466Params::default()), dsp: M466::new(48000.0), telemetry: Arc::new(Telemetry::default()), check_in: None, start_check_in }
         }
     }
 
@@ -195,7 +204,7 @@ mod plugin {
             // once for each instance: a plug-in running in a DAW (Digital Audio Workstation) checks in with the local
             // Audio Tap, so that the Tap can list it (the posts run on their own thread, never the audio thread)
             if self.check_in.is_none() {
-                self.check_in = Some(wbs_panel::CheckIn::start("M466", "Compressor - Limiter", wbs_panel::format_of(context.plugin_api()), Self::VERSION));
+                self.check_in = Some((self.start_check_in)("M466", "Compressor - Limiter", wbs_panel::format_of(context.plugin_api()), Self::VERSION));
             }
             self.dsp.set_sample_rate(configuration.sample_rate);
             true
@@ -247,6 +256,60 @@ mod plugin {
                 unsafe { pointer.unmodulated_plain_value() }
             };
             assert_eq!(format!("{:?}", M466Params::settings_from(&value_of)), format!("{:?}", parameters.settings()));
+        }
+    }
+
+    #[cfg(test)]
+    mod check_in_tests {
+        use super::*;
+        use std::cell::RefCell;
+
+        thread_local! {
+            /// What the stand-in was told, in order. Each test has a thread, and so a list, of its own.
+            static HEARD: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+        }
+
+        /// Stands where the check-in stands. Dropping it is the stop.
+        struct StandIn;
+
+        impl Drop for StandIn {
+            fn drop(&mut self) {
+                HEARD.with_borrow_mut(|heard| heard.push("stop".into()));
+            }
+        }
+
+        fn start_stand_in(model: &str, name: &str, format: &str, version: &str) -> Box<dyn Send> {
+            HEARD.with_borrow_mut(|heard| heard.push(format!("start: {model}, {name}, {format}, {version}")));
+            Box::new(StandIn)
+        }
+
+        /// The host, as far as `initialize` asks.
+        struct Host;
+
+        impl InitContext<M466Plugin> for Host {
+            fn plugin_api(&self) -> PluginApi {
+                PluginApi::Clap
+            }
+            fn execute(&self, _task: ()) {}
+            fn set_latency_samples(&self, _samples: u32) {}
+            fn set_current_voice_capacity(&self, _capacity: u32) {}
+        }
+
+        #[test]
+        fn checks_in_once_from_first_initialise_to_removal() {
+            let heard = || HEARD.with_borrow(|heard| heard.clone());
+            let mut plugin = M466Plugin { start_check_in: start_stand_in, ..M466Plugin::default() };
+            assert!(heard().is_empty(), "a plug-in the host only looks at does not check in");
+            // a host initialises an instance again at each change of sample rate or block size
+            for sample_rate in [44100.0, 48000.0, 96000.0] {
+                let configuration = BufferConfig { sample_rate, min_buffer_size: None, max_buffer_size: 512, process_mode: ProcessMode::Realtime };
+                assert!(nih_plug::prelude::Plugin::initialize(&mut plugin, &AudioIOLayout::const_default(), &configuration, &mut Host));
+                nih_plug::prelude::Plugin::reset(&mut plugin);
+            }
+            let started = format!("start: M466, Compressor - Limiter, CLAP, {}", env!("CARGO_PKG_VERSION"));
+            assert_eq!(heard(), [started.clone()]);
+            drop(plugin);
+            assert_eq!(heard(), [started, "stop".into()]);
         }
     }
 

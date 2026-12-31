@@ -41,6 +41,13 @@ Inside a WBSps.ca checkout, `WBSps.ca/.cargo/config.toml` points the build at th
 Linux builds need the X11/XCB and JACK development files (`libx11-xcb-dev`, `libjack-jackd2-dev`), or
 the shims in Plugin Core's `build-shims/linux`.
 
+## Check-in with the Audio Tap
+
+While an instance is loaded in a DAW (Digital Audio Workstation), it tells a Ward-Beck Audio Tap on the same computer
+that it is there: every 30 seconds it sends its model, name, format (VST3, CLAP or standalone), version and the name of
+the host program to `http://127.0.0.1:8467/api/daw`. The XTM's M5212 DOWNLOADS module then lists it. Nothing leaves the
+computer, no audio is sent, and with no Tap running nothing happens.
+
 **Sources.** The signal path is ported from the WBS VST suite (`M466_Compressor_Limiter`), whose controls
 follow the M466 front panel photo (R002 - M466.jpg). The panel layout follows a concept rendering
 (`Ward-Beck-Plugin-Core/art/concept-rack-gemini.svg`, drawn there as "M456"), *inferred*, not a factory drawing.
